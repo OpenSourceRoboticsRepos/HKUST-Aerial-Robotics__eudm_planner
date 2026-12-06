@@ -10,17 +10,17 @@ ros: ROS 1 Melodic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/demo/{run_demo.bash,monitor.py,demo.launch,sim.launch}, docker/hkust_msg_transformer_stub/, docker/compat/{common/basics/ma_filter.h,onlane_fs_legacy_api.inc,smm_legacy_api.inc}
 base_image: ros:melodic-ros-base-bionic
-gpu_required: no
+gpu_required: "no"
 data: bundled (EPSILON highway_v1.0 playground, cloned from GitHub at build time)
 demo: this repo's EUDM behavior planner + EPSILON SSC motion planner drive agent 0 closed-loop for 60 s in EPSILON's phy_simulator highway with 10 IDM/MOBIL AI agents, headless; monitor checks progress, EUDM outputs and box collisions
 run_command: docker build --progress=plain -t osrr/hkust-aerial-robotics__eudm_planner:demo . && docker run --rm --name osrr_eudm -e ROS_DOMAIN_ID=192 osrr/hkust-aerial-robotics__eudm_planner:demo
 result: partial
-result_detail: 60 s closed loop: ego 758 m at mean 12.6 m/s (max 16.5), 0 collisions, 1198 EUDM decisions (~20 Hz, 27 DCP-tree branches/cycle, 26.4 feasible), winner always lane-keep+accelerate in this scenario; RESULT: PASS
+result_detail: "60 s closed loop: ego 758 m at mean 12.6 m/s (max 16.5), 0 collisions, 1198 EUDM decisions (~20 Hz, 27 DCP-tree branches/cycle, 26.4 feasible), winner always lane-keep+accelerate in this scenario; RESULT: PASS"
 fixes: repo is "reference only" -> built inside EPSILON (commit 155f1b1) replacing its util/eudm_planner; stub hkust_msg_transformer msgs (HKUST internal, not public); eudm_impl.cc excluded (needs internal Decoder); shim for missing common/basics/ma_filter.h; legacy OnLaneForwardSimulation::PropagateOnce(lane, desired_vel, ...) and MobilRuleBasedBehaviorPrediction(set<pair>) wrappers injected into the in-image EPSILON headers; headless launch without joy/RViz
 image_size: 2.5 GB
 build_minutes: 4
 work_minutes: 40
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
