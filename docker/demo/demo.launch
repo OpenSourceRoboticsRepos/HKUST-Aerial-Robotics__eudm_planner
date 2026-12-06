@@ -1,0 +1,6 @@
+<!-- Headless closed-loop demo: EUDM+SSC ego planner (agent 0), on-lane AI agents and the
+     phy_simulator, without RViz and without the joystick node (joy_ctrl.launch). -->
+<launch>
+  <include file="$(find planning_integrated)/launch/test_ssc_with_eudm_ros.launch"/>
+  <include file="$(find ai_agent_planner)/launch/onlane_ai_agent.launch"/>
+</launch>

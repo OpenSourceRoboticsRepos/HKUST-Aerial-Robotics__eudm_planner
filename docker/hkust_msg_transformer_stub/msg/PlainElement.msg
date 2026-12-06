@@ -1,0 +1,9 @@
+int32 id
+bool valid
+bool risky
+float64 final_cost
+string sim_info
+string lat_cmds
+string lon_cmds
+PlainTrajectory ego_traj
+PlainTrajectory[] surround_trajs
