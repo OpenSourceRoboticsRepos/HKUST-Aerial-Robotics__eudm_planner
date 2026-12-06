@@ -114,7 +114,8 @@ EUDM kept up with its 20 Hz work rate on CPU (1198 decisions / 60 s) with 27 act
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/ICRA/2020/repos/HKUST-Aerial-Robotics__eudm_planner
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/HKUST-Aerial-Robotics__eudm_planner.git
+cd HKUST-Aerial-Robotics__eudm_planner
 docker build --progress=plain -t osrr/hkust-aerial-robotics__eudm_planner:demo .
 docker run --rm --name osrr_eudm -e ROS_DOMAIN_ID=192 osrr/hkust-aerial-robotics__eudm_planner:demo
 # longer run / EPSILON's own (newer) eudm_planner for comparison
